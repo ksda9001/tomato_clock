@@ -1,3 +1,5 @@
+> 本页保留上游中文文档。DeepThink 的使用方法与构建步骤见 [项目首页](README.md)。
+
 <p align="center">
   <picture>
     <img alt="OpenOmniBot" src="docs/pic/OmniBot.png" width="50%">
@@ -5,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="README.md"><b>English</b></a> |
-  <a href="README.zh-CN.md"><b>简体中文</b></a>
+  <a href="README.md"><b>DeepThink</b></a> |
+  <a href="README.zh-CN.md"><b>上游中文文档</b></a>
 </p>
 
 <h3 align="center">
