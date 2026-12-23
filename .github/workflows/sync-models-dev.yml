@@ -1,0 +1,78 @@
+name: Sync models.dev catalog
+
+on:
+  # Website repository owns hourly synchronization after backend cutover.
+  # Keep this Android workflow available for manual recovery only.
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Allow an intentional provider/model count drop after manual review'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-models-dev-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODELS_DEV_STORAGE: backend
+      OMNIBOT_BACKEND_URL: ${{ vars.OMNIBOT_BACKEND_URL || 'https://omnibot.omnimind.com.cn' }}
+      APP_UPDATE_WORKER_TOKEN: ${{ secrets.APP_UPDATE_WORKER_TOKEN }}
+      MODELS_DEV_UPSTREAM_URL: https://models.dev/api.json
+      MODELS_DEV_R2_PREFIX: metadata/models-dev
+      MODELS_DEV_MIN_BYTES: '100000'
+      MODELS_DEV_MAX_BYTES: '10000000'
+      MODELS_DEV_MIN_PROVIDERS: '50'
+      MODELS_DEV_MIN_MODELS: '1000'
+      MODELS_DEV_REQUIRED_PROVIDERS: openai,anthropic,google,openrouter,deepseek,alibaba
+      MODELS_DEV_MAX_DROP_RATIO: '0.35'
+      MODELS_DEV_REFRESH_TIMEOUT_MS: '60000'
+      MODELS_DEV_SNAPSHOT_RETENTION: '5'
+      MODELS_DEV_FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force || 'false' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify website backend configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${APP_UPDATE_WORKER_TOKEN:-}" ]]; then
+            echo "APP_UPDATE_WORKER_TOKEN is required to publish the catalog to the website backend." >&2
+            exit 1
+          fi
+
+      - name: Fetch, validate, and publish models.dev catalog
+        run: node scripts/sync_models_dev_catalog.mjs
+
+      - name: Verify public mirror
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl \
+            --fail-with-body \
+            --retry 3 \
+            --retry-all-errors \
+            --output "${RUNNER_TEMP}/models-dev-public.json" \
+            "${OMNIBOT_BACKEND_URL%/}/catalog/models-dev/api.json"
+          node -e '
+            const fs = require("node:fs");
+            const value = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            if (!value || typeof value !== "object" || Array.isArray(value)) {
+              throw new Error("Public models.dev mirror did not return an object");
+            }
+          ' "${RUNNER_TEMP}/models-dev-public.json"

@@ -1,0 +1,4 @@
+<resources>
+    <string name="xiaowan_accessibility_label">DeepThink</string>
+    <string name="xiaowan_accessibility_description">允许 DeepThink 读取页面并执行点击、滑动和输入。</string>
+</resources>

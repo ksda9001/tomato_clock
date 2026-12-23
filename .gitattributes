@@ -1,0 +1,3 @@
+* text=auto
+*.sh text eol=lf
+tools/pi-acp/** text eol=lf

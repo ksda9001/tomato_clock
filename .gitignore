@@ -1,0 +1,84 @@
+*.iml
+.gradle
+.gradle_user_home
+.idea
+.kotlin
+/local.properties
+.DS_Store
+/build
+node_modules/
+/webchat/dist/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/misc
+
+.claude/
+.codex/
+.vscode/
+.codex/
+.agents/
+claude-code-main/
+
+skills-lock.json
+
+release.jks
+*.jks
+*.keystore
+
+testbot/build
+
+log.txt
+
+output/
+
+# PC desktop port (Rust backend + Flutter macOS/Windows runner) lives on
+# its own feature branch; keep it out of main's `git status`.
+/desktop/
+reports/
+/.zcode/
+
+# Local Codex build and device-test artifacts; never include these in PRs.
+/.codex-build-*.stderr.log
+/.codex-proot-test/
+/.pnpm-store/
+/omnibot-installed.png
+
+# Optional local on-device model checkout is not part of the host app.
+/third_party/omniinfer/
+
+# Local T3 orchestration scratchpad
+/.t3/
+
+# Dart / Flutter package artifacts (including packages/* on feature branches)
+.dart_tool/
+build/
+/packages/*/pubspec.lock
+
+# Node / TypeScript / Electron build & runtime artifacts (e.g. apps/, services/)
+dist/
+dist-exe/
+dist-packages/
+dist-electron/
+.electron-runtime/
+.tanstack/
+.turbo/
+.bun/
+.vite/
+.vite-temp/
+.vitest-*
+*.tsbuildinfo
+/apps/desktop/native/**/target/
+/apps/desktop/**/.playwright/
+/apps/desktop/**/playwright-report/
+/apps/desktop/**/__screenshots__/
+/apps/desktop/**/release/
+/apps/desktop/**/release-mock/
+/apps/desktop/**/.logs/
+/apps/desktop/**/*.log
+/apps/desktop/**/.env
+/apps/desktop/**/.env.*
+!/apps/desktop/**/.env.example
+/apps/desktop/packages/ssh/.ssh-launcher-test-*/
+/outputs/
