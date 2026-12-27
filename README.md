@@ -1,5 +1,9 @@
 # DeepThink
 
+[English](README.en.md) · [上游中文资料（OmniBot）](README.zh-CN.md)
+
+**DeepThink = 专注计时 + 待办 + 可手动暂停的注意力计划。** 基础计时与本地任务无需联网，AI、转写及朗读按需使用自己配置的模型服务。
+
 DeepThink 是面向 Android 的番茄钟与注意力助手，适合用来安排学习、工作和休息。你可以从待办直接开始专注，在四轮后长休息，并在需要时暂停计划和提醒。
 
 [使用指南](docs/留心使用指南.md) · [从源码构建](#从源码构建) · [问题反馈](https://github.com/ksda9001/tomato_clock/issues)
