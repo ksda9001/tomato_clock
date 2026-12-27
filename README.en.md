@@ -11,6 +11,36 @@ DeepThink combines Pomodoro sessions, task lists, optional attention monitoring 
   <img src="docs/pic/deepthink-settings.png" width="230" alt="Timer settings, durations and notification choices">
 </p>
 
+## Who it is for / first five minutes
+
+Use DeepThink when you want to control your own focus rhythm, not when you want an enforced device lock. Try the sample task “Review notes”:
+
+1. In Tasks → Add, enter “Review notes” with a 25-minute estimate and press its play button.
+2. Today displays the remaining time and round. After the alert, choose whether to mark the task complete. Ending early keeps actual minutes, not a completed round.
+3. Choose Manual plan in Today → Plans and rhythm; each scheduled task asks whether to run or skip. No confirmation means no execution.
+4. For a break from plans, choose Vacation. To halt active background collection as well, use Full pause.
+
+| Mode | Scheduled executions | Background collection/reminders | Timer |
+| --- | --- | --- | --- |
+| Automatic | Runs when due if enabled | As authorized | Normal |
+| Manual | Explicit confirmation each time | As authorized | Normal |
+| Free | No proactive plan runs | No proactive prompts | Manual |
+| Vacation | Stopped | Authorized guard may collect; proactive alerts stop | Frozen |
+| Full pause | Stopped | Guard, app sampling and notification recording stop | Frozen |
+
+Expiry restores the previous plan mode. Resume the frozen timer manually; missed tasks do not replay. External services and already-submitted requests must be checked in their own service.
+
+## Optional models and speech
+
+In Agent → Models and providers, select your own authorized service. Enter the provider's actual Base URL (placeholder: `https://api.example.com/v1`), API key and model ID (placeholder: `your-model-id`). Select the model and try “Create a task for tomorrow.” Never commit credentials. The timer does not require a model. Configure transcription and speech synthesis separately and grant microphone access if needed; their provider may process transmitted text or audio. Reviews and companion events have separate limits/cooldowns; raw notifications are not sent to the companion model by default.
+
+## Troubleshooting
+
+- No timer alert: check Android notification channels, optional exact alarms, Do Not Disturb and battery rules. Some phones require restarting the guard; reopening Today can recalibrate time.
+- AI connection failure: check the provider URL, model, permissions, balance and network before changing local task data.
+- Upgrade fails: the signing key may differ. Preserve the installed app/data; check the APK signature and SHA-256 using the [user guide](docs/留心使用指南.md). Do not uninstall merely to work around signing.
+- Validate model calls, vacation/full pause and ColorOS scheduling on your own test device. These source/guide-based docs do not represent a new APK build or on-device test.
+
 ## Focus and daily workflow
 
 1. Add tasks with estimated duration in Tasks and launch a focus session, or start from Today.
